@@ -13,6 +13,20 @@
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+Think of your computer as a **giant toy box**, and an operating system is the **caretaker** that keeps the toys organized.
+
+- **Hardware** = the toy box itself (screen, keyboard, chips).
+- **Kernel** = the engine inside that talks directly to the hardware.
+- **Linux** = a free, open-source **kernel**. When people say "Linux", they usually mean a whole package of kernel + tools.
+- **Distro** = a ready-made starter kit built around Linux (Ubuntu, Fedora, ...).
+- **Terminal** = a walkie-talkie window where you type instructions instead of clicking buttons.
+
+Your first "hello" is just telling the walkie-talkie to say words. Try it!
+
+---
+
 ## 🤔 What is Linux?
 
 **Linux** is an open-source *operating system kernel* created by Linus Torvalds in 1991. When people say
@@ -119,6 +133,24 @@ Linux hostname 5.15.0 ... x86_64 GNU/Linux
 ```
 
 > 💡 Your exact numbers will differ — that's fine. The point is the *pattern* of input → output.
+
+---
+
+## 🧯 Common mistakes & fixes
+
+- **I typed `$ echo hi` and got an error.** Don't type the `$` — that is the prompt, not part of the command. Type only `echo hi`.
+- **My password doesn't appear when I type it.** Normal! Linux hides passwords (even dots may not show). Type it and press Enter.
+- **`wsl --install` says it needs permission.** Open PowerShell as **Administrator** (right-click → Run as administrator), then restart.
+- **I closed the terminal — did I break anything?** No. Open it again and keep going.
+- **A command is taking forever.** Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop it.
+
+---
+
+## 🏗️ Labs
+
+Practice what you just learned with 4 tiny labs (answers included):
+
+👉 **[Module 00 Labs](labs/README.md)**
 
 ---
 
