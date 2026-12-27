@@ -29,9 +29,11 @@ explanation — your help is welcome.
 ## Guidelines
 
 - Keep the tone **beginner-friendly** — a reader may not have any prior experience.
+- Start explanations with a simple **"Explain it like I'm 5"** analogy when adding a new topic.
+- Add practice problems under the module's `labs/README.md` (with hints and collapsible solutions).
 - Every **command** should be wrapped in fenced code blocks, and we show the **expected output**
   whenever it is practical.
-- Add a `## Practice` or `## Try it yourself` section to content where you can.
+- Add a `## Practice` / `## Try it yourself` section and a `## Common mistakes & fixes` section where you can.
 - Do **not** include internal names, student IDs, or personal data in examples.
 - Only include **stable / reproducible** commands that work on a standard Ubuntu/Debian system.
 - If you add a shell script, make sure it starts with a proper shebang (`#!/bin/bash`) and is
@@ -40,7 +42,7 @@ explanation — your help is welcome.
 ## Reporting issues
 
 If you find a bug, a broken command, or a confusing explanation, please open an
-[issue](https://github.com/anomalyco/opencode/issues) and include:
+[issue](https://github.com/abdullahalnoman003/Basic-Linux/issues) and include:
 
 - Which module and section the issue is in
 - The command you ran
