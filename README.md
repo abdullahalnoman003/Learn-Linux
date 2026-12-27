@@ -6,6 +6,9 @@
 
 Read a little, practice a lot, and level up module by module.
 
+> 🐣 **Brand new to Linux?** Start with [**START-HERE.md**](START-HERE.md) — Linux explained like
+> you're 5, a friendly 8-week study plan, and a progress checklist.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -43,8 +46,8 @@ No prior experience needed — just a computer, curiosity, and a willingness to 
 
 ## 🗺️ The Learning Roadmap
 
-The whole journey is split into **11 modules + final projects**. Each module builds on the previous one,
-so follow them **in order**.
+The whole journey is split into **11 core modules + 4 bonus modules + final projects**. Each core
+module builds on the previous one, so follow them **in order**.
 
 | Module | Topic | What you'll be able to do |
 |:------:|-------|---------------------------|
@@ -59,10 +62,31 @@ so follow them **in order**.
 | [08](08-Automation/README.md) | ⏰ Automation | Automate tasks with `cron`, `systemd timers`, and scripts |
 | [09](09-Security/README.md) | 🛡️ Security & Hardening | Secure users, SSH, firewalls, logs, and permissions |
 | [10](10-Advanced/README.md) | 🧠 Advanced Topics | Vim, version control, containers, performance, and more |
+| [11](11-Package-Management/README.md) | 📦 Bonus — Package Management | Install, update, and remove software with `apt` |
+| [12](12-Text-Editors/README.md) | 📝 Bonus — Text Editors | Edit files confidently with `nano` and survive `vim` |
+| [13](13-Boot-and-Disks/README.md) | 💾 Bonus — Boot & Disks | Understand boot, partitions, filesystems, and mounts |
+| [14](14-Monitoring-and-Troubleshooting/README.md) | 🩺 Bonus — Monitoring & Troubleshooting | Check system health and fix problems like a detective |
 | [projects](projects/README.md) | 🛠️ Final Projects | Six real-world projects to prove you're expert-level |
 
+> 🧩 **Why are there bonus modules numbered 11–14?** They fill the skills a complete Linux path needs
+> but that were missing (packages, editors, boot/disks, troubleshooting). They're numbered after 10 so
+> no existing links break — but read them whenever they help: **11** after Module 01, **12** after
+> Module 02, **13** after Module 05, and **14** after Module 09. Or read them in order after Module 10!
+
 > 💡 **Suggested pace:** 1-2 modules per week. Read, then **type every command yourself**.
-> Muscle memory matters more than memorization.
+> Muscle memory matters more than memorization. Every module has a **🧒 Explain it like I'm 5**
+> section, **🏗️ labs with solutions**, and a quiz.
+
+---
+
+## 🎒 Companion guides (keep these open)
+
+| Guide | What it's for |
+|-------|---------------|
+| [🐣 Start Here](START-HERE.md) | Linux explained like you're 5, safety rules, 8-week plan, progress checklist |
+| [📖 Glossary](GLOSSARY.md) | Every Linux word in plain English, with analogies |
+| [🧾 Cheat Sheet](CHEATSHEET.md) | The most useful commands, organized in one place |
+| [🧯 Troubleshooting](TROUBLESHOOTING.md) | Fix common errors without panicking |
 
 ---
 
@@ -96,17 +120,23 @@ Every module has the same friendly structure:
 ```
 module-folder/
 ├── README.md          ← The guide: concepts, commands, explanations
-└── labs/              ← Practice labs with instructions & solutions
-    └── answers/       ← Example solutions to check yourself
+└── labs/
+    ├── README.md      ← Practice labs with hints & answers to check yourself
+    └── answers/       ← Runnable .sh solutions (Module 04)
 ```
 
 Within each `README.md` you'll find:
 
+- 🧒 **"Explain it like I'm 5"** — a simple story/analogy for the topic
 - ✅ **"You'll learn"** — the goals of the module
 - 🛠️ **Explanations** with working commands and expected output
+- 🧯 **"Common mistakes & fixes"** — what usually goes wrong and how to fix it
 - ✏️ **"Try it yourself"** — quick exercises
-- 🏗️ **Labs** — longer practice problems with honest difficulty ratings
+- 🏗️ **Labs** — longer practice problems with difficulty ratings and full solutions
 - 🎯 **"Check your understanding"** — quiz-style questions (answers included)
+
+> 📌 **Try first, peek second!** Open a lab's solution only after you've tried it yourself. Making
+> mistakes and fixing them is how the commands actually stick.
 
 ---
 
@@ -123,7 +153,7 @@ echo "Hello World"
 
 ```bash
 #!/bin/bash
-# Sum numbers 1..N  (this ships in the repo as labs/sum.sh)
+# Sum numbers 1..N  (this is Lab 01 in 04-Shell-and-Bash/labs/)
 read -p "Enter a limit: " n
 sum=0
 for ((i=1; i<=n; i++)); do
@@ -167,12 +197,16 @@ chmod +x script.sh   # make it executable
 By the end of this curriculum you should be able to:
 
 - ✅ Navigate and manage a Linux system entirely from the terminal
+- ✅ Install, update, and remove software safely with `apt`
+- ✅ Edit files confidently with `nano` and `vim`
 - ✅ Write robust Bash scripts using variables, loops, conditionals, functions, and error handling
 - ✅ Master `grep`, `sed`, and `awk` for powerful text processing
 - ✅ Manage users, permissions, and `sudo` securely
 - ✅ Control processes, services, and system boot with `systemd`
+- ✅ Understand partitions, filesystems, and mounts (`/etc/fstab`)
 - ✅ Configure networking, SSH, and a firewall
 - ✅ Automate maintenance with `cron` and systemd timers
+- ✅ Monitor system health and troubleshoot problems using logs
 - ✅ Harden a server against common attacks
 - ✅ Work confidently with the tools professionals use every day
 
@@ -186,20 +220,28 @@ careers — and they're the foundation of your **final projects**.
 ```
 Basic-Linux/
 ├── README.md                 ← You are here (start here)
+├── START-HERE.md             ← Linux explained like you're 5 + 8-week plan + checklist
+├── GLOSSARY.md               ← Plain-English Linux dictionary
+├── CHEATSHEET.md             ← Most useful commands on one page
+├── TROUBLESHOOTING.md        ← Fix common Linux problems
 ├── LICENSE                   ← MIT open-source license
 ├── CONTRIBUTING.md           ← How to help improve this repo
 ├── 00-Getting-Started/       ← Install Linux, first steps
 ├── 01-Linux-Fundamentals/    ← The terminal, shell, help system
 ├── 02-Files-and-Directories/ ← Files, links, archives, disk usage
 ├── 03-Users-Permissions/     ← Users, groups, permissions, sudo
-├── 04-Shell-and-Bash/        ← Bash scripting (many labs!)
-├── 05-Processes-Systemd/     ← Processes, jobs, services
+├── 04-Shell-and-Bash/        ← Bash scripting (10 full labs + solutions)
+├── 05-Processes-Systemd/     ← Processes, jobs, services, boot
 ├── 06-Text-Processing/       ← grep, sed, awk
 ├── 07-Networking/            ← IP, DNS, SSH, firewall
 ├── 08-Automation/            ← cron, systemd timers
 ├── 09-Security/              ← Hardening, logs, security
-├── 10-Advanced/              ← Vim, Git, containers, more
-└── projects/                 ← Final projects to prove mastery
+├── 10-Advanced/              ← Vim, Git, containers, disks, performance
+├── 11-Package-Management/    ← Bonus: apt, repositories, installing software
+├── 12-Text-Editors/          ← Bonus: nano & vim
+├── 13-Boot-and-Disks/        ← Bonus: boot process, partitions, mounts
+├── 14-Monitoring-and-Troubleshooting/ ← Bonus: health checks & debugging
+└── projects/                 ← Final projects with step-by-step guides
 ```
 
 ---
@@ -209,7 +251,7 @@ Basic-Linux/
 This project is **open source** and depends on community help. Found an error? Have a better example?
 Want to add a lab? Please read [CONTRIBUTING.md](CONTRIBUTING.md) and open a pull request!
 
-- Report bugs / confusing sections in [Issues](https://github.com/anomalyco/opencode/issues)
+- Report bugs / confusing sections in [Issues](https://github.com/abdullahalnoman003/Basic-Linux/issues)
 - Improvements, fixes, translations, and new labs are all welcome
 
 ---
