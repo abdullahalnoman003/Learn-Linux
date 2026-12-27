@@ -13,6 +13,25 @@
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+The **shell** is a friendly robot that takes the words you type and turns them into actions.
+
+- You say: `ls -la`
+- The shell translates it: "list every file, in detail, including hidden ones."
+- The **kernel** (the engine) does the actual work.
+- The shell shows you the result.
+
+**Paths are like directions to a toy:**
+
+- `/` is the **front door** (the root of everything).
+- `/home/alice` is **Alice's room**.
+- `..` means "go up one room".
+- `.` means "right where I am".
+- `~` means "my room" (your home directory).
+
+---
+
 ## 🐚 What is the shell?
 
 The **shell** is a program that reads the commands you type and tells the operating system to run them.
@@ -147,7 +166,33 @@ export MYVAR        # make it available to child processes
 
 ---
 
-## ✏️ Try it yourself
+## 🧯 Common mistakes & fixes
+
+- **`cd` with no arguments** takes you home (`/home/you`) — handy!
+- **Spaces in names** break commands: use quotes — `cd "My Folder"`.
+- **`ls` shows nothing?** You might be in an empty folder (or a hidden-only folder — try `ls -la`).
+- **A command hangs inside `man`/`less`?** Press <kbd>q</kbd> to quit.
+- **Wildcards don't match?** Wildcards are expanded by the shell in the current directory only. Use `find` (Module 02) to search subfolders.
+
+---
+
+## 🏗️ Labs
+
+Practice navigation, pipes, wildcards, and the help system:
+
+👉 **[Module 01 Labs](labs/README.md)**
+
+---
+
+## ✏️ Try it yourself — Module 01
+
+**Bonus beginner skills (try these too!):**
+
+- **Tab completion:** type `cd /et` then press <kbd>Tab</kbd> — the shell completes `/etc/`. Press Tab twice to see choices. *Tab saves typing and prevents typos!*
+- **Command history:** press <kbd>↑</kbd> to bring back previous commands.
+- **Clear the screen:** type `clear` or press <kbd>Ctrl</kbd>+<kbd>L</kbd>.
+- **Where is that program?** `which ls` or `type ls`.
+- **Absolute vs relative path:** `/etc/hosts` starts with `/` (absolute — always the same place). `hosts` is relative — it means "in the folder I'm in right now".
 
 1. Go to `/etc` and list its contents.
 2. From your home directory, print the full path of the parent of the parent.
