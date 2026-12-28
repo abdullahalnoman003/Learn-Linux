@@ -19,6 +19,20 @@ started this repository now live here as official **labs** (see below).
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+A **script** is a **recipe** for the computer. You write the steps once in a file, and Linux follows
+them every time you run it — like a toy robot that repeats the same dance.
+
+- **Command** = one instruction ("clap once").
+- **Variable** = a labeled box where you keep a number or word (`name="Alice"`).
+- **`if` statement** = a fork in the road: *if it's raining, take an umbrella; otherwise, wear sunglasses.*
+- **Loop** = repeat the same step many times (jump 10 times).
+- **Function** = a named mini-recipe you can call again and again.
+- **Exit code** = a thumbs-up (`0`) or thumbs-down (not `0`) after each step.
+
+---
+
 ## 🧾 What is a script?
 
 A **script** is just a text file containing shell commands, executed top to bottom (plus logic).
@@ -26,20 +40,30 @@ A **script** is just a text file containing shell commands, executed top to bott
 Create one:
 
 ```bash
-# 1. Create the file
+# 1. Open a new file in the simple nano editor
 nano hello.sh
+```
 
-# 2. First line (the shebang) says which interpreter to use
+Type this **inside** the editor (the `#!/bin/bash` line must be line 1 — even before comments!):
+
+```bash
 #!/bin/bash
 echo "Hello from my first script!"
+```
 
-# 3. Make it executable and run it
+Save and exit nano with <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd>, then <kbd>Ctrl</kbd>+<kbd>X</kbd>.
+Now make it runnable and run it:
+
+```bash
 chmod +x hello.sh
 ./hello.sh
 ```
 
-> 💡 **Shebang** `#!/bin/bash` tells Linux to run the file with Bash. It must be the **very first line**,
-> and it's good practice to put it *before* any comments.
+> 💡 **Shebang** `#!/bin/bash` tells Linux to run the file with Bash. It must be the **very first line**
+> of the file. Comments (`# ...`) can come after it.
+
+> 🛟 **Video-game save point:** scripts run real commands. Test dangerous ideas in your practice folder
+> first. If a script runs forever, press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop it.
 
 ---
 
@@ -276,7 +300,22 @@ echo "Done"
 
 ---
 
+## 🧯 Common mistakes & fixes
+
+- **`name = "Alice"` fails** — no spaces around `=` in Bash. Write `name="Alice"`.
+- **`./hello.sh: Permission denied`** — run `chmod +x hello.sh` first, then `./hello.sh`.
+- **`hello.sh: command not found`** — you typed `hello.sh` without `./`. The current folder isn't searched by default.
+- **`$name` becomes blank** — the variable was set in another terminal/session, or you forgot to quote.
+- **`if [ $a = $b ]` breaks when `$a` is empty** — always quote: `[ "$a" = "$b" ]`.
+- **Infinite loop** — press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop; check your loop condition updates.
+- **Useful debugging trick:** run `bash -x script.sh` to see every command as it executes.
+
+---
+
 ## ✏️ Try it yourself
+
+**Prefer guided practice?** The [labs index](labs/README.md) lists all 10 official labs with difficulty
+ratings and solutions.
 
 1. Write a script that takes two numbers as arguments and prints their sum.
 2. A script that asks for a password and checks if it's at least 8 characters.
