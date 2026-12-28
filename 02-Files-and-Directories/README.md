@@ -15,6 +15,21 @@
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+Linux keeps everything in **boxes and rooms** (files and folders).
+
+- A **file** is a toy.
+- A **folder (directory)** is a room that holds toys.
+- **Paths** are the directions to a toy: `/home/you/toys/robot.txt`.
+- `cp` makes a **copy** of a toy so two people can play.
+- `mv` **moves** a toy to another room or **renames** it.
+- `rm` **throws a toy away** — and on the command line there is **no trash can**, so check twice!
+
+**Output redirection is like a funnel:** `echo hello > note.txt` pours the word "hello" into the file instead of the screen. `>>` adds more without emptying the file first.
+
+---
+
 ## 🧱 Core file commands
 
 ```bash
@@ -126,7 +141,42 @@ df -h                  # free disk space on all filesystems
 
 ---
 
+## 🔎 `find` — search for files
+
+When you don't know which folder a file is in, `find` searches the whole tree:
+
+```bash
+find . -name "note.txt"          # search here and below for note.txt
+find ~ -name "*.sh"              # all shell scripts in your home
+find /etc -type f -name "*.conf" # only files (-type f) in /etc
+```
+
+- `.` = start here · `-name` = match the filename · `-type f` = file, `-type d` = directory.
+
+---
+
+## 📝 Quick edit with `nano`
+
+You'll often want to change a file's text. `nano` is the easiest terminal editor (detailed in [Module 12](../12-Text-Editors/README.md)):
+
+```bash
+nano note.txt        # open (or create) note.txt
+# type your text, then:
+#   Ctrl+O  → Enter  (save)
+#   Ctrl+X           (exit)
+```
+
+---
+
 ## ✏️ Try it yourself
+
+**Before you start:** make a safe playground so mistakes are cheap:
+
+```bash
+mkdir -p ~/linux-practice && cd ~/linux-practice
+```
+
+**Then try:**
 
 1. Create a folder `practice` and a file `note.txt` inside it.
 2. Copy `note.txt` to `note-copy.txt`, then rename it to `final.txt`.
@@ -134,6 +184,25 @@ df -h                  # free disk space on all filesystems
 4. Create a symlink to `final.txt` and confirm it works.
 5. Archive the `practice` folder into `practice.tar.gz` and extract it into a new folder.
 6. Use `du` and `df` to check disk usage.
+
+---
+
+## 🧯 Common mistakes & fixes
+
+- **`rm` doesn't use the trash.** It deletes immediately. Run `ls` first and try `rm -i` (ask before each delete).
+- **`rm -rf` + a space typo** can wipe important folders. Never blindly copy-paste it, and never run `rm -rf /`.
+- **`cp` on a folder fails** without `-r` ("omitting directory"). Add `-r` to copy recursively.
+- **`>` wipes the file!** Use `>>` when you want to add to an existing file.
+- **A symlink stopped working** after you deleted/moved the original. Use `ls -l` and look for the `->` arrow.
+- **Space in filenames** — wrap them in quotes: `mv "my file.txt" new.txt`.
+
+---
+
+## 🏗️ Labs
+
+Practice creating, linking, archiving, and finding files safely:
+
+👉 **[Module 02 Labs](labs/README.md)**
 
 ---
 
