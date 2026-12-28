@@ -14,6 +14,32 @@
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+Imagine your computer is a **house** and files are **toys in rooms**.
+
+- A **user** is a person who lives in the house.
+- A **group** is a family or club — a bunch of people who share some toys.
+- **root** is the **parent** who can open every door and fix anything. Powerful, so use carefully!
+- **Permissions** answer: *"Who is allowed to read, change, or play with this toy?"*
+
+For every file, Linux remembers three things for three groups of people:
+
+```
+       OWNER      GROUP     OTHERS
+       r w x      r w x     r w x
+       │ │ │      │ │ │     │ │ │
+       │ │ └ play/run (execute)
+       │ └── change (write)
+       └──── look (read)
+```
+
+- `chmod` = "change who can do what"
+- `chown` = "change who owns this toy"
+- `sudo` = "May I borrow parent's key for one job, please?"
+
+---
+
 ## 👤 Users, groups, and root
 
 - **User** — a person (or service) that logs in. Has a home directory and an UID.
@@ -150,6 +176,25 @@ sudo apt install tree    # install software
 3. Make a script executable and run it.
 4. Create a group `project`, add your user to it.
 5. Use `ls -l` to identify the owner, group, and permissions of a file.
+
+---
+
+## 🧯 Common mistakes & fixes
+
+- **`useradd` vs `adduser`:** `useradd` is low-level; `adduser` (on Ubuntu) asks friendly questions and creates a home dir + password. For learning, `adduser` is easier: `sudo adduser bob`.
+- **I forgot `-m` with `useradd`.** The user gets no home directory. Delete and recreate with `sudo userdel bob && sudo useradd -m bob`.
+- **`usermod -G` removed my other groups!** Use `-aG` (append) — without `a`, it replaces all groups.
+- **Changed permissions and now I can't open my file?** `chmod 600 file` gives you (the owner) read+write; `ls -l` to check the owner column.
+- **`sudo: user is not in the sudoers file`** — the user hasn't been added to the `sudo` group; an admin must run `sudo usermod -aG sudo user`.
+- **`Permission denied` running a script?** Do `chmod +x script.sh` then `./script.sh`.
+
+---
+
+## 🏗️ Labs
+
+Practice users, groups, permissions, and `sudo` in a safe playground:
+
+👉 **[Module 03 Labs](labs/README.md)**
 
 ---
 
