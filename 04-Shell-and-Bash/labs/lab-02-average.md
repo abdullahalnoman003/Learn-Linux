@@ -12,7 +12,7 @@ Write a Bash script that:
 ## Example
 
 ```
-Enter numbers with by space: 10 20 30 40
+Enter numbers separated by space: 10 20 30 40
 Average = 25
 ```
 
@@ -29,7 +29,7 @@ Average = 25
 
 ```bash
 #!/bin/bash
-read -p "Enter numbers with by space: " -a arr
+read -p "Enter numbers separated by space: " -a arr
 sum=0
 for num in "${arr[@]}"
 do
