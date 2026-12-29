@@ -14,6 +14,19 @@
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+- A **process** is a toy that is **currently being played with** (a program that is running). Every
+  playing toy gets a name tag called a **PID** (Process ID).
+- **`kill`** means "please stop playing". **`kill -9`** means "STOP RIGHT NOW!" (no clean-up).
+- **`&`** lets a toy keep playing in the background while you do something else.
+- A **service** is a **helper robot** that starts automatically and keeps doing a job (like a robot
+  that answers the door = SSH, or a robot that serves web pages = nginx).
+- **systemd** is the **robot manager**. It starts, stops, and watches the helper robots.
+- A **log** is the robot's **diary** — you can read what happened at any time.
+
+---
+
 ## 🧵 What is a process?
 
 A **process** is a running instance of a program. Every process has a unique **PID** (Process ID).
@@ -92,16 +105,38 @@ Modern Linux uses **systemd** to start and manage services. Think of services as
 the background automatically (web servers, SSH, databases...).
 
 ```bash
-systemctl status sshd        # status of a service (sshd = SSH server)
-systemctl start sshd         # start it
-systemctl stop sshd          # stop it
-systemctl restart sshd       # restart it
-systemctl enable sshd        # start it automatically at boot
-systemctl disable sshd       # don't start at boot
+systemctl status ssh         # status of a service (ssh = SSH server)
+systemctl start ssh          # start it
+systemctl stop ssh           # stop it
+systemctl restart ssh        # restart it
+systemctl enable ssh         # start it automatically at boot
+systemctl disable ssh        # don't start at boot
 systemctl list-units         # list loaded units/services
 ```
 
-> 💡 On Ubuntu the Debug server is `ssh`, not `sshd`. Try both.
+> 💡 On Ubuntu/Debian the SSH service is called `ssh`, not `sshd`. (On Fedora/RHEL it *is* `sshd`.)
+> If one name says "Unit not found", try the other.
+
+---
+
+## 🥾 What happens at boot?
+
+When you press the power button, the computer wakes up in steps:
+
+1. **BIOS / UEFI** — checks that the hardware works and finds a boot disk.
+2. **Bootloader (GRUB)** — lets you choose which Linux (or Windows) to start.
+3. **Kernel** — the engine starts, loads drivers, and mounts the root filesystem `/`.
+4. **systemd** (PID 1) — starts all the helper services and brings the system to its **target**
+   (for example `graphical.target` for a desktop or `multi-user.target` for a server).
+5. **Login screen** — you sign in and get your shell.
+
+```bash
+systemd-analyze             # how long did boot take?
+systemd-analyze blame       # which services took the longest?
+systemctl get-default       # what target does the system boot into?
+```
+
+> 📚 More on boot, disks, and mounts in [Module 13 — Boot & Disks](../13-Boot-and-Disks/README.md).
 
 ---
 
@@ -111,9 +146,10 @@ systemd collects logs. `journalctl` lets you read them.
 
 ```bash
 journalctl                              # all logs (helps to pipe to less)
-journalctl -u sshd                      # logs for one service
+journalctl -u ssh                       # logs for one service
 journalctl -f                           # follow new log entries live
 journalctl --since today                # logs since midnight
+journalctl -p err -b                    # errors from the current boot
 ```
 
 Older-style log files live in `/var/log`:
@@ -138,11 +174,32 @@ cat /etc/os-release # distro version info
 
 ---
 
+## 🧯 Common mistakes & fixes
+
+- **`systemctl status sshd` says Unit not found** — use `ssh` on Ubuntu/Debian.
+- **`systemctl start` says "Access denied"** — add `sudo`: `sudo systemctl restart ssh`.
+- **`kill 1234` didn't work** — wait a moment; if the process ignores SIGTERM, use `kill -9 1234` as a last resort.
+- **`fg` says "no current job"** — there is no background/paused job in *this* terminal. Each terminal has its own jobs.
+- **Closing the terminal kills background jobs** — background jobs belong to that terminal session; use `nohup`/`tmux`/a systemd service for long-running work.
+- **`top` is open and I can't type** — press <kbd>q</kbd> to quit `top`. In `less`, also <kbd>q</kbd>.
+- **`journalctl` needs sudo** — if you see permission errors, try `sudo journalctl -u ssh`.
+- **`htop` not found** — install it: `sudo apt install htop` (that's Module 11!).
+
+---
+
+## 🏗️ Labs
+
+Practice processes, jobs, services, and logs:
+
+👉 **[Module 05 Labs](labs/README.md)**
+
+---
+
 ## ✏️ Try it yourself
 
 1. Run `sleep 100` in the background with `&`, verify it with `jobs`.
 2. Use `ps aux | grep sleep` to find its PID, then `kill` it.
-3. Restart the SSH service with systemctl and check its logs.
+3. Restart the SSH service with `sudo systemctl restart ssh` and check its logs with `journalctl -u ssh -n 20`.
 4. Run `top` and identify the process using the most CPU.
 5. Check available memory with `free -h`.
 
