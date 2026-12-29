@@ -15,6 +15,21 @@ These tools are the engine behind Linux's "everything is a file, process text wi
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+Imagine a **conveyor belt** of words (text). Linux has tiny machines that each do one simple job:
+
+- **`grep`** = a metal detector. It finds lines containing the thing you're looking for.
+- **`sed`** = a find-and-replace machine. It changes words in a stream of text.
+- **`awk`** = a table helper. It understands columns ("give me the 2nd word of every line").
+- **`sort`** = puts cards in order. **`uniq`** = removes duplicate cards.
+- **`|` (pipe)** = the conveyor belt that passes the output of one machine into the next.
+
+Example pipeline: *"find error lines → keep only the IP address → sort them → count duplicates."*
+Small tools, connected together, can do very big jobs.
+
+---
+
 ## 🔍 `grep` — search
 
 `grep` **searches** for text across files or input.
@@ -115,9 +130,29 @@ grep -oE "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" access.log | sort | uniq -c | sort -rn
 
 ---
 
+## 🧯 Common mistakes & fixes
+
+- **`grep` finds nothing but you can see the text?** Check capital letters (`-i` ignores case) or use `-F` for a literal dot/star (`grep -F "1.2.3"`).
+- **`grep` exits with "no matches" (exit code 1)** — that's normal, it just means nothing matched. It only prints nothing.
+- **`sed -i` changed the wrong thing?** Always test without `-i` first. Add a backup: `sed -i.bak 's/old/new/g' file` creates `file.bak`.
+- **Quoting:** use **single quotes** around `sed`/`awk` programs so the shell doesn't eat `$1`. Example: `awk '{print $1}' file`.
+- **`uniq` doesn't remove my duplicates?** `uniq` only removes *neighboring* duplicates. Run `sort file | uniq` first.
+- **`awk` sees the whole line as `$1`?** The separator isn't a space — set it: `awk -F: '{print $1}' /etc/passwd`.
+- **Regular expressions look scary** — start simple: `^` start of line, `$` end of line, `.` any character, `[0-9]` a digit, `*` repeat.
+
+---
+
+## 🏗️ Labs
+
+Practice `grep`, `sed`, `awk`, pipes, and sorting with real sample files:
+
+👉 **[Module 06 Labs](labs/README.md)**
+
+---
+
 ## ✏️ Try it yourself
 
-1. Search `/var/log/syslog` for lines containing `error` (case-insensitive).
+1. Search `/var/log/syslog` for lines containing `error` (case-insensitive). If that file doesn't exist, try `journalctl | grep -i error | head`.
 2. Use `sed` to replace every space with a dash in an example file (print only).
 3. With `awk`, print the second word of every line from a made-up file.
 4. Count how many lines are in `/etc/passwd` with `wc -l`.
