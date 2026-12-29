@@ -15,6 +15,18 @@
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+- **An IP address** is your computer's **home address** on the network (like `192.168.1.10`).
+- **`127.0.0.1` (localhost)** is the address of "**this exact house**" — a note to yourself.
+- **DNS** is the **phone book**: it turns a name like `google.com` into an address like `142.250.x.x`.
+- **A port** is a **door number** on that house: door `22` = SSH, door `80` = web pages (HTTP), door `443` = secure web pages (HTTPS).
+- **`ping`** = knocking on the door and asking "Are you home?"
+- **SSH** = a **secret tunnel** to another computer so you can type commands on it from far away.
+- **A firewall (`ufw`)** = a **security guard** at the door who only lets allowed visitors in.
+
+---
+
 ## 🔌 Network interfaces & IP
 
 ```bash
@@ -33,6 +45,17 @@ Common interfaces:
 **Private IP ranges** you'll often see on home/office networks:
 `192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`.
 
+More useful commands:
+
+```bash
+ip route                 # where does traffic go? (default gateway = your router)
+cat /etc/hosts           # local name → IP pairs checked before DNS
+cat /etc/resolv.conf     # which DNS server(s) you ask
+```
+
+> 💡 `hostname -I` shows **private** IPs on home networks/VMs. A cloud server also has a public IP shown
+> in its dashboard (the one you use to SSH in).
+
 ---
 
 ## 📡 Testing connectivity
@@ -43,8 +66,8 @@ ping -c 4 8.8.8.8         # ping an IP directly
 curl -I https://example.com   # fetch HTTP headers (great for testing a server)
 curl https://example.com      # fetch the page body
 wget -O index.html https://example.com   # download a file
-ss -tulnp                 # list listening ports & services
-netstat -tuln             # older alternative to ss
+ss -tulnp                 # list listening ports & services (needs sudo for process names)
+netstat -tuln             # older alternative to ss (install: sudo apt install net-tools)
 ```
 
 Port numbers you'll recognize:
@@ -122,6 +145,27 @@ sudo ufw delete 3               # delete rule #3
 ```
 
 > ⚠️ **Never** enable a firewall and lock yourself out of SSH (`port 22`) before allowing it.
+
+---
+
+## 🧯 Common mistakes & fixes
+
+- **`ping google.com` times out but the internet works** — many servers block ping (ICMP). Try `curl -I https://google.com` instead. If `ping 8.8.8.8` works but `ping google.com` fails, it's a DNS problem.
+- **`curl: command not found`** — install it: `sudo apt install curl`.
+- **`ssh: Permission denied (publickey)`** — the server didn't accept your key. Make sure your **public** key (`~/.ssh/id_ed25519.pub`) is in the server's `~/.ssh/authorized_keys`, and permissions are `700` for `~/.ssh` and `600` for the private key.
+- **"REMOTE HOST IDENTIFICATION HAS CHANGED"** — you rebuilt/reinstalled the server. If you trust it, remove the old entry: `ssh-keygen -R server-ip`.
+- **`sudo ufw enable` locked me out of SSH** — always `sudo ufw allow 22/tcp` (or `sudo ufw allow ssh`) **before** enabling. On cloud servers also check the provider's security group/firewall.
+- **`ss` doesn't show process names** — run with `sudo`: `sudo ss -tulnp`.
+- **`ssh` asks for a password even after `ssh-copy-id`** — you copied the key for the wrong user or wrong server; re-check `user@host`.
+- **Firewall warnings** — a cloud dashboard firewall and `ufw` are two separate guards; open the port in both when needed.
+
+---
+
+## 🏗️ Labs
+
+Practice inspecting your network, DNS, SSH keys, and firewall status safely:
+
+👉 **[Module 07 Labs](labs/README.md)**
 
 ---
 
