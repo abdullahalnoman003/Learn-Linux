@@ -14,17 +14,38 @@
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+Think of your Linux machine as a **house** connected to the street:
+
+- **Updates** = fixing broken locks and windows (`apt upgrade`).
+- **Strong passwords / SSH keys** = strong door keys (`ssh-keygen`).
+- **Turning off password logins** = saying "this door opens only with our special key, not a code".
+- **Firewall** = a **security guard** at the door who says "you're not on the list, no entry".
+- **Logs** = the guard's **notebook** of everyone who tried the door.
+- **fail2ban** = a guard who, after 5 wrong tries, bans that visitor for a while.
+- **Least privilege** = don't give the house keys to everyone; only give `sudo` to people who need it.
+
+Security is not one magic command — it's **little good habits**, done regularly.
+
+---
+
 ## 🔄 Keep everything updated
 
 Outdated software is the #1 way systems get broken into.
 
 ```bash
-sudo apt update          # refresh the package list
-sudo apt upgrade         # actually install the updates
-sudo apt upgrade --autoremove   # upgrade and remove unneeded packages
+sudo apt update                  # refresh the package list
+sudo apt upgrade                 # install available updates
+sudo apt full-upgrade            # upgrade even if extra packages must be installed/removed
+sudo apt autoremove --purge      # remove old, no-longer-needed packages
 ```
 
-> 💡 Apply security updates regularly — or enable **unattended upgrades** for automatic patching.
+> 💡 Apply security updates regularly — or enable **unattended upgrades** for automatic patching:
+> ```bash
+> sudo apt install unattended-upgrades
+> sudo dpkg-reconfigure --priority=low unattended-upgrades
+> ```
 
 ---
 
@@ -126,7 +147,7 @@ ls -la /var/log
 Example we can all relate to — check for failed logins:
 
 ```bash
-sudo grep "Failed password for" /var/log/auth.log | awk '{print $9}' | sort | uniq -c | sort -rn
+sudo grep "Failed password for" /var/log/auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn
 ```
 
 > 💡 These logs are where you'll see bots trying to brute-force SSH. Strong keys + disabled passwords
@@ -145,6 +166,26 @@ sudo grep "Failed password for" /var/log/auth.log | awk '{print $9}' | sort | un
   ```bash
   sudo ss -tulnp
   ```
+
+---
+
+## 🧯 Common mistakes & fixes
+
+- **Locked out after disabling SSH passwords** — you skipped testing your key first. Use your cloud provider's web console (or VM window) to log in, set `PasswordAuthentication yes` temporarily, fix the key, then disable passwords again.
+- **Still asked for a password after editing `sshd_config`** — (1) run `sudo sshd -t` to check for typos, (2) `sudo systemctl restart ssh`, (3) on Ubuntu 22.04+ check `/etc/ssh/sshd_config.d/*.conf` — files there override the main file.
+- **`ufw` blocks your SSH** — always `sudo ufw allow ssh` (or `22/tcp`) *before* `sudo ufw enable`. Cloud servers have a second firewall in the provider dashboard too.
+- **`/var/log/auth.log` doesn't exist** — on some cloud/minimal images logs are in the journal: `sudo journalctl -u ssh`. Also use `last -a`.
+- **`passwd -l alice` locks the account** — unlock later with `sudo passwd -u alice` (or `usermod -U`).
+- **Copy-pasted security commands** — don't run random `chmod -R 777 /` or `ufw disable` from the internet. Understand every command first.
+- **Everything seems fine after a breach?** Check open ports (`sudo ss -tulnp`), startup services, unusual cron jobs (`crontab -l`, `/etc/cron.*`), and authorized SSH keys (`~/.ssh/authorized_keys`).
+
+---
+
+## 🏗️ Labs
+
+Practice safe auditing, firewall setup, and log reading:
+
+👉 **[Module 09 Labs](labs/README.md)**
 
 ---
 
