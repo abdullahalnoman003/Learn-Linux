@@ -13,6 +13,20 @@
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+Automation is like having a **little robot helper with an alarm clock**.
+
+- You write a **script** (Module 04) = a recipe of what to do.
+- You give the robot an **alarm clock** = a schedule (when to do it).
+- Every time the alarm rings, the robot follows the recipe **without you remembering**.
+- **`cron`** is the classic alarm clock; **systemd timers** are the newer, smarter alarm clock
+  (it writes a diary in `journalctl` and can catch up on missed alarms after a reboot).
+
+Example: every night at 2:30 AM the robot packs your Documents folder into a zip-style backup. You sleep. 😴
+
+---
+
 ## ⏱️ `cron` — schedules jobs
 
 `cron` is a service that runs commands at scheduled times. Each user can have their own schedule called
@@ -71,21 +85,27 @@ A cron line has **5 time fields** then the command:
 Write a tiny script, then schedule it:
 
 ```bash
-# 1. create a script
-cat > /home/$USER/hello.sh <<'EOF'
+# 1. create a script (written into your home folder)
+cat > "$HOME/hello.sh" <<'EOF'
 #!/bin/bash
-echo "$(date) — reminder: drink water" >> /home/$USER/reminders.log
+echo "$(date) — reminder: drink water" >> "$HOME/reminders.log"
 EOF
-chmod +x /home/$USER/hello.sh
+chmod +x "$HOME/hello.sh"
 
-# 2. schedule it every minute (for testing)
+# 2. print its absolute path and copy the output
+echo "$HOME/hello.sh"
+
+# 3. schedule it every minute (for testing)
 crontab -e
-# add:
-* * * * * /home/$USER/hello.sh
+# add this line (replace /home/YOURNAME with the path printed above):
+* * * * * /home/YOURNAME/hello.sh
 
-# 3. check that reminders.log grows
-tail -f /home/$USER/reminders.log
+# 4. check that reminders.log grows (Ctrl+C to stop)
+tail -f ~/reminders.log
 ```
+
+> 🛟 **Why `$HOME` inside the script?** Cron runs your job with a minimal environment but it *does* set
+> `HOME` to your home folder, so the script can find your files reliably.
 
 ---
 
@@ -150,9 +170,31 @@ OnCalendar=*-*-1 00:00      # 1st of every month
 
 ---
 
+## 🧯 Common mistakes & fixes
+
+- **`crontab -e` opens a strange editor** — by default it may be `nano` or `vim`. If it's vim, press `i` to type, `Esc`, then `:wq` + Enter (see [Module 12 — Text Editors](../12-Text-Editors/README.md)). To force nano: `EDITOR=nano crontab -e`.
+- **`crontab -r` deleted all jobs with no question** — `-r` removes everything. Be careful; use `crontab -e` to edit instead.
+- **Cron job never runs** — check: (1) absolute paths to scripts/commands, (2) `chmod +x script.sh`, (3) a **trailing newline** at the end of the file, (4) system timezone: `timedatectl`.
+- **No output / didn't notice errors** — redirect logs: `30 2 * * * /home/you/backup.sh >> /home/you/backup.log 2>&1`.
+- **WSL: cron isn't running** — WSL often doesn't start cron automatically. Start it with `sudo service cron start` (and check `sudo service cron status`). Re-start after reboots.
+- **`%` in a cron command** — `%` is special in crontab; escape it as `\%`.
+- **systemd timer doesn't fire** — the `.service` and `.timer` must share the same name (e.g. `myjob.timer` + `myjob.service`), and you must run `sudo systemctl daemon-reload` after editing.
+- **`crontab -e` changes aren't showing in `crontab -l`** — save and exit the editor fully first.
+
+---
+
+## 🏗️ Labs
+
+Practice cron scheduling and systemd timers with safe, easy labs:
+
+👉 **[Module 08 Labs](labs/README.md)**
+
+---
+
 ## ✏️ Try it yourself
 
 1. Create a crontab entry that appends the current time to a file every minute. Test it, then remove it.
+   *Tip:* to check quickly, run `crontab -l` and `tail -f ~/cron-test.log`.
 2. Write a backup script that `tar`s a folder into a dated archive, and schedule it daily.
 3. Create a systemd timer that runs a script every hour.
 4. Use `systemctl list-timers` to see your scheduled work.
