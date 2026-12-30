@@ -17,6 +17,22 @@ This module is a **launchpad**: each topic here could be its own course. Pick wh
 
 ---
 
+## 🧒 Explain it like I'm 5
+
+Think of Linux as a **toy workshop**. The first ten modules taught you to use the basic tools. Now
+you meet the **power tools**:
+
+- **vim** = a super-fast keyboard-only notebook (hard at first, amazing later). Try **nano** first if vim feels scary.
+- **git** = a **save point** for your files (like saving a video game). You can go back in time to any save.
+- **Docker / containers** = a **lunchbox** holding an app and everything it needs, so it runs the same on any table (computer).
+- **Performance tools** (`top`, `free`, `iostat`) = the **doctor's thermometer and stethoscope** for your computer.
+- **Disks & filesystems** = how the computer's **bookcase shelves** are divided and labeled.
+- **Python / jq / Ansible** = new tools that build on what you know.
+
+Pick one topic at a time. You don't need to master everything today!
+
+---
+
 ## ✍️ `vim` — the editor everyone fears, then loves
 
 `vim` is modal: you're either in **normal** mode (navigation) or **insert** mode (typing).
@@ -54,7 +70,9 @@ git commit -m "message"      # save a snapshot
 git status                   # what changed?
 git log --oneline            # history
 git branch -a                # branches
-git push / git pull          # sync with a remote (GitHub/GitLab)
+git push                     # send your commits to a remote (GitHub/GitLab)
+git pull                     # bring remote changes down to you
+git clone <url>              # copy an existing repo to your machine
 ```
 
 > This very repository is a `git` repo — you can see how it's organized with `git log`.
@@ -149,9 +167,29 @@ curl -s https://api.github.com/repos/linux/linux | jq '.stargazers_count'
 
 ---
 
+## 🧯 Common mistakes & fixes
+
+- **Stuck in `vim`?** Press <kbd>Esc</kbd>, type `:q!`, press <kbd>Enter</kbd> to quit without saving. To save and quit: <kbd>Esc</kbd>, `:wq`, Enter. (See [Module 12](../12-Text-Editors/README.md) for a friendly vim guide.)
+- **`docker: permission denied`** — either prefix with `sudo`, or add yourself to the docker group: `sudo usermod -aG docker $USER`, then log out and back in (or reboot WSL: `wsl --shutdown`).
+- **`docker run -it ubuntu bash` exits immediately?** Without `-it`, Docker doesn't attach a terminal; with `-it` you get an interactive shell. Exit it with `exit`.
+- **`iostat`/`sar`/`jq` not found** — install them: `sudo apt install sysstat jq`.
+- **Editing `/etc/fstab` wrongly can stop the system booting!** Back it up first (`sudo cp /etc/fstab /etc/fstab.bak`), then test with `sudo mount -a`. Do this only in a VM until comfortable.
+- **`git commit` says "Please tell me who you are"** — set your name/email once: `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`.
+- **`apt install docker.io` vs Docker's official docs** — both work; for learning, `docker.io` from Ubuntu repos is simplest.
+
+---
+
+## 🏗️ Labs
+
+Try the advanced tools safely with step-by-step labs:
+
+👉 **[Module 10 Labs](labs/README.md)**
+
+---
+
 ## ✏️ Try it yourself
 
-1. Open `vim`, type a few lines, and save & quit.
+1. Open `vim`, type a few lines, and save & quit. (Or use `nano` first!)
 2. Initialize a `git` repo in a test folder and make two commits.
 3. Pull the `ubuntu` Docker image and run a shell inside it.
 4. Use `lsblk` and `df -h` to map out your disks.
@@ -179,4 +217,4 @@ curl -s https://api.github.com/repos/linux/linux | jq '.stargazers_count'
 
 ---
 
-**Next → [Final Projects](../projects/README.md) — prove you're expert-level!**
+**Next → Bonus modules (optional): [Module 11 — Package Management](../11-Package-Management/README.md) · [Module 12 — Text Editors](../12-Text-Editors/README.md) · [Module 13 — Boot and Disks](../13-Boot-and-Disks/README.md) · [Module 14 — Monitoring and Troubleshooting](../14-Monitoring-and-Troubleshooting/README.md) — or jump straight to [Final Projects](../projects/README.md) to prove you're expert-level!**
